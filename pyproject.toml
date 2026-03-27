@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "baichuan-csc-eval"
+version = "0.1.0"
+description = "使用 Hugging Face 上的 Baichuan2 模型评测中文拼写纠错数据集"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "accelerate>=0.27.0",
+    "safetensors>=0.4.2",
+    "sentencepiece>=0.2.0",
+    "torch>=2.1.0",
+    "transformers>=4.37.0",
+    "tqdm>=4.66.0",
+]
+
+[project.scripts]
+baichuan-csc-eval = "baichuan_csc_eval.cli:main"
+
+[tool.setuptools.package-data]
+baichuan_csc_eval = ["templates/*.txt"]
+
